@@ -1,0 +1,361 @@
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University AI</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+    <style>
+        :root{
+            --deep-blue:#001f3f;
+            --card-blue:#0a2540;
+            --accent:#004080;
+            --accent-hover:#0059b3;
+            --bubble-bot:#0059b3;
+            --bubble-user:#0099ff;
+        }
+        html, body { height: 100%; }
+        body {
+            background-color: var(--deep-blue);
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+
+        /* Landing / hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .hero .hero-card{
+            background: linear-gradient(180deg, #0b2a49, #091f35);
+            border-radius: 18px;
+            padding: 3rem 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            max-width: 800px;
+            width: 100%;
+        }
+        .hero h1{
+            font-weight: 800;
+            letter-spacing: .3px;
+            margin-bottom: .5rem;
+        }
+        .hero p{
+            color:#dbe7ff;
+            margin-bottom: 2rem;
+        }
+        .hero .btn{
+            border-radius: 999px;
+            padding: .75rem 1.25rem;
+            font-weight: 600;
+            border: none;
+            transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+        }
+        .btn-accent{
+            background: var(--accent);
+            color:#fff;
+        }
+        .btn-accent:hover{ background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-ghost{
+            background: transparent;
+            border: 1px solid #2f4d74 !important;
+            color:#e7f0ff;
+        }
+        .btn-ghost:hover{ background:#0f2c4a; transform: translateY(-1px); }
+
+        /* Sections (hidden by default, shown via JS) */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Quick Info card */
+        .info-wrap{
+            max-width: 900px;
+            margin: 40px auto 80px;
+        }
+        .info-card{
+            background: var(--card-blue);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,.25);
+        }
+        .info-card h3{ margin-bottom: .75rem; }
+        .badge-soft{
+            background: rgba(255,255,255,.08);
+            padding: .35rem .6rem;
+            border-radius: 10px;
+            font-size: .75rem;
+            color:#cfe2ff;
+        }
+        .info-list li { margin-bottom: .4rem; color:#d2dbef; }
+
+        /* Chat styles */
+        .chat { margin-top: 50px; }
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--card-blue);
+            color: white;
+            box-shadow: 0 16px 40px rgba(0,0,0,.3);
+        }
+        .card-header {
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+            border-bottom: none;
+        }
+        .msg_card_body {
+            background: #0d2f4f;
+            overflow-y: auto;
+            height: 500px;
+            scroll-behavior: smooth;
+            padding-bottom: 1rem;
+        }
+        .type_msg {
+            background-color: #072136;
+            border: none;
+            color: white;
+        }
+        .type_msg::placeholder{ color:#9fb3ca; }
+        .type_msg:focus { box-shadow: none; outline: none; }
+        .send_btn {
+            background-color: var(--accent);
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .send_btn:hover { background-color: var(--accent-hover); }
+        .msg_cotainer {
+            background-color: var(--bubble-bot);
+            padding: 10px 12px;
+            border-radius: 16px;
+            margin-left: 10px;
+            max-width: 70%;
+            color: white;
+        }
+        .msg_cotainer_send {
+            background-color: var(--bubble-user);
+            padding: 10px 12px;
+            border-radius: 16px;
+            margin-right: 10px;
+            max-width: 70%;
+            color: white;
+        }
+        .msg_time, .msg_time_send {
+            font-size: 10px;
+            color: #d1d1d1;
+            margin-top: 5px;
+            display: block;
+        }
+        .user_img, .user_img_msg {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .online_icon {
+            position: absolute;
+            height: 10px;
+            width: 10px;
+            background-color: #4cd137;
+            border-radius: 50%;
+            bottom: 0;
+            right: 0;
+            border: 1.5px solid white;
+        }
+        .card-footer {
+            background: var(--card-blue);
+            border-top: none;
+        }
+        /* Simple fade utility */
+        .fade-fast{ display:none; }
+    </style>
+</head>
+
+<body>
+    <!-- Landing / Hero -->
+    <section id="landing" class="hero section active">
+        <div class="hero-card">
+            <img src="logo.jpg" alt="University logo" style="height:56px;width:56px;border-radius:50%;object-fit:cover;margin-bottom:10px;">
+            <h1>Your AI University Guide</h1>
+            <p>Get instant answers about programs, admissions, campus life, and more.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <button id="btnChat" class="btn btn-accent mr-2">
+                    <i class="fas fa-robot mr-1"></i> AI Chatbot
+                </button>
+                <button id="btnInfo" class="btn btn-ghost">
+                    <i class="fas fa-info-circle mr-1"></i> Quick Info
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Section -->
+    <section id="quickInfo" class="section">
+        <div class="container info-wrap">
+            <div class="info-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="mb-0">About Our University</h3>
+                    <span class="badge-soft">Quick Info</span>
+                </div>
+                <p class="mb-3">Founded in 2003, University AI is a leader in technology, business, and liberal arts education, serving 15,000+ students across undergraduate and graduate programs.</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Highlights</h5>
+                        <ul class="info-list pl-3">
+                            <li>200+ degree programs and specializations</li>
+                            <li>Top-ranked School of Computer Science & AI</li>
+                            <li>State-of-the-art labs, library, and innovation hub</li>
+                            <li>Active student clubs and international exchange</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Key Contacts</h5>
+                        <ul class="info-list pl-3">
+                            <li>Admissions: admissions@university.ai</li>
+                            <li>Financial Aid: finaid@university.ai</li>
+                            <li>International Office: intl@university.ai</li>
+                            <li>Hotline: +880-1234-567890</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-3 d-flex">
+                    <button id="infoBackToChat" class="btn btn-accent">
+                        <i class="fas fa-robot mr-1"></i> Go to AI Chatbot
+                    </button>
+                    <button id="infoBackHome" class="btn btn-ghost ml-2">
+                        <i class="fas fa-home mr-1"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section id="chatSection" class="section">
+        <div class="container-fluid h-100">
+            <div class="row justify-content-center h-100">
+                <div class="col-md-8 col-xl-6 chat">
+                    <div class="card">
+                        <div class="card-header msg_head">
+                            <div class="d-flex bd-highlight">
+                                <div class="img_cont position-relative">
+                                    <img src="logo.jpg" class="rounded-circle user_img" alt="Logo">
+                                    <span class="online_icon"></span>
+                                </div>
+                                <div class="user_info ml-3">
+                                    <span>University AI</span>
+                                    <p>Your intelligent campus guide</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="messageFormeight" class="card-body msg_card_body"></div>
+                        <div class="card-footer">
+                            <form id="messageArea" class="input-group">
+                                <input type="text" id="text" name="msg" placeholder="Type your message..." autocomplete="off" class="form-control type_msg" required/>
+                                <div class="input-group-append">
+                                    <button type="submit" id="send" class="input-group-text send_btn">
+                                        <i class="fas fa-location-arrow"></i>
+                                    </button>
+                                </div>
+                            </form>
+                            <button id="chatBackHome" class="btn btn-ghost mt-2">
+                                <i class="fas fa-home mr-1"></i> Back to Home
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(id){
+            $('.section').removeClass('active');
+            $('#' + id).addClass('active');
+            // Scroll to top for a clean switch on mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToBottom(){
+            const box = document.getElementById('messageFormeight');
+            if(!box) return;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        $(document).ready(function() {
+            // Landing actions
+            $('#btnChat').on('click', function(){
+                showSection('chatSection');
+                setTimeout(scrollToBottom, 50);
+            });
+            $('#btnInfo').on('click', function(){
+                showSection('quickInfo');
+            });
+
+            // Quick Info actions
+            $('#infoBackToChat').on('click', function(){
+                showSection('chatSection');
+            });
+            $('#infoBackHome').on('click', function(){
+                showSection('landing');
+            });
+
+            // Chat footer back home
+            $('#chatBackHome').on('click', function(){
+                showSection('landing');
+            });
+
+            // Chat form
+            $("#messageArea").on("submit", function(event) {
+                event.preventDefault();
+
+                const date = new Date();
+                const hour = date.getHours();
+                const minute = date.getMinutes();
+                const str_time = hour + ":" + (minute < 10 ? "0" + minute : minute);
+                var rawText = $("#text").val().trim();
+                if(!rawText) return;
+
+                var userHtml = '<div class="d-flex justify-content-end mb-4">' +
+                                '<div class="msg_cotainer_send">' + $('<div>').text(rawText).html() + 
+                                  '<span class="msg_time_send">'+ str_time + '</span></div>' +
+                                '<div class="img_cont_msg"><img src="https://i.ibb.co/d5b84Xw/Untitled-design.png" class="rounded-circle user_img_msg" alt="You"></div></div>';
+
+                $("#text").val("");
+                $("#messageFormeight").append(userHtml);
+                scrollToBottom();
+
+                $.ajax({
+                    data: { msg: rawText },
+                    type: "POST",
+                    url: "/get",
+                }).done(function(data) {
+                    // Sanitize the server response if it’s plain text
+                    var safeData = $('<div>').text(data).html();
+                    var botHtml = '<div class="d-flex justify-content-start mb-4">' +
+                                    '<div class="img_cont_msg"><img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img_msg" alt="Bot"></div>' +
+                                    '<div class="msg_cotainer">' + safeData + 
+                                        '<span class="msg_time">' + str_time + '</span></div></div>';
+                    $("#messageFormeight").append($.parseHTML(botHtml));
+                    scrollToBottom();
+                }).fail(function() {
+                    var errHtml = '<div class="d-flex justify-content-start mb-4">' +
+                                    '<div class="img_cont_msg"><img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img_msg" alt="Bot"></div>' +
+                                    '<div class="msg_cotainer">Sorry, I’m having trouble connecting right now.' +
+                                        '<span class="msg_time">' + str_time + '</span></div></div>';
+                    $("#messageFormeight").append($.parseHTML(errHtml));
+                    scrollToBottom();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
